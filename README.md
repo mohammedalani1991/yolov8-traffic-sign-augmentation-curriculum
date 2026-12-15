@@ -11,7 +11,7 @@ The experiments compare fixed augmentation policies with progressive, reversed a
 | `exp3.py` | Data preparation, training, logging, corruption generation and evaluation |
 | `notebooks/exp3-revision.ipynb` | The Kaggle notebook as run, with its output. Its single cell writes `exp3.py` and starts it. The saved run is job `nf2` |
 | `requirements.txt` | Main package versions |
-| `results/` | Results and records for jobs `d2x` and `nf2` (see [Included results](#included-results)) |
+| `results/` | Per-seed results and run records for all jobs (see [Included results](#included-results)) |
 
 ## Datasets
 
@@ -107,14 +107,25 @@ Trained weights are saved separately in `exp3_<job>_weights.zip`.
 
 ## Included results
 
-These files cover jobs `d2x` (D2, seeds 3 and 4) and `nf2` (D2 without flips, seed 2) only.
+All seven jobs are included: 109 training runs, each with its own configuration, dataset and seed. `<job>` is the job name from the table above.
 
 | File in `results/` | Description |
 |---|---|
-| `all_results_long_d2x.csv` | Results per configuration, seed and split. `map50` and `map` (mAP@0.5:0.95) are percentages |
-| `per_seed_results_nf2.csv` | The same for job `nf2`, taken from the notebook output and rounded to 3 decimals |
-| `run_records_d2x.zip` | `plan.json`, `trace.jsonl`, `eval.json`, `args.yaml` and `results.csv` for all 16 `d2x` runs |
-| `environment_d2x.json` | Hardware and full package list |
-| `manifest_D2_traffic_signs_55cls.csv.gz` | File name, size and MD5 of every D2 image in each split |
-| `D2_val_grouped_split.json` | The `select` / `report` split |
-| `D2_train_vs_report.json` | Near-duplicate check between the training and `report` images |
+| `all_results_long_<job>.csv` | Results per dataset, configuration, seed and split. `map50` and `map` (mAP@0.5:0.95) are percentages |
+| `run_records_<job>.zip` | For every run: `plan.json`, `trace.jsonl`, `eval.json` (including per-class results), `args.yaml`, `results.csv` and confusion matrices. D3 runs also include the scores on the negative scenes |
+| `environment_<job>.json` | Hardware and full package list |
+| `manifest_<dataset>.csv.gz` | File name, size and MD5 of every image in each split |
+| `D2_val_grouped_split.json` | The D2 `select` / `report` split |
+| `D1_train_vs_test.json`, `D2_train_vs_report.json`, `D3_train_vs_test.json` | Near-duplicate check between the training and evaluation images (dHash) |
+| `cctsdb_validation.json` | Check of the CCTSDB 2021 image and box counts |
+| `latency_d1.json`, `latency_d2.json`, `latency_d3a.json` | Batch-1 latency on a Tesla T4, including pre- and post-processing |
+
+Per-dataset seeds:
+
+- **D1:** seeds 0–2 for all configurations.
+- **D2:** seeds 0–4 for `default`, `L2`, `cont`, `rev`, `shuf`, `L2restart`, `P` and `G`; seeds 0–2 for the others. Seeds 3 and 4 were added after the first three seeds had been run.
+- **D3:** seeds 0–2 for all configurations.
+
+Jobs `d1` and `d2` were run with a slightly earlier version of `exp3.py`. The later changes only added jobs `d2x` and `nf2`, recorded the near-duplicate distance of each image, and left training plots out of the result archive. The training and evaluation code is the same for all jobs.
+
+Per-image predictions (`pred_*.npz`) and trained weights are not included because of their size.
