@@ -128,4 +128,4 @@ Per-dataset seeds:
 
 Jobs `d1` and `d2` were run with a slightly earlier version of `exp3.py`. The later changes only added jobs `d2x` and `nf2`, recorded the near-duplicate distance of each image, and left training plots out of the result archive. The training and evaluation code is the same for all jobs.
 
-Per-image predictions (`pred_*.npz`) and trained weights are not included because of their size.
+The trained weights of all 109 runs and the per-image predictions (`pred_*.npz`) are attached to the [v1.0 release](https://github.com/mohammedalani1991/yolov8-traffic-sign-augmentation-curriculum/releases/tag/v1.0). To evaluate the predictions, first build the ground truth: `exp3.py` writes it as `gt_<dataset>.json.gz` when it prepares the datasets.
