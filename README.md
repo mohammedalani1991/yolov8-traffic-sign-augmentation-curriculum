@@ -62,7 +62,7 @@ Shared settings: image size 640, batch 16, `optimizer="auto"`, `lrf=0.01`, 3 war
 |---|---|---|---|---|
 | `d2` | Core configurations, `P` and `G` | 0, 1, 2 | D2 | 9 h |
 | `d1` | Core configurations | 0, 1, 2 | D1 | 8 h |
-| `sweep` | `L0`, `L1`, `L3`, and `M` on D2 only | 0, 1, 2 | D1, D2 | 8 h |
+| `sweep` | `L0`, `L1` and `L3` on D1 and D2; `M` on D2 only | 0, 1, 2 | D1, D2 | 8 h |
 | `d2x` | Core configurations except `naive`, plus `P` and `G` | 3, 4 | D2 | 5 h |
 | `nf2` | `default_nf`, `L2_nf`, `cont_nf` | 2 | D2 | 1.5 h |
 | `d3a` | `default`, `L2`, `cont`, `rev`, `shuf` (seed 0); `default`, `L2`, `cont` (seed 1) | 0, 1 | D3 | 9 h |
