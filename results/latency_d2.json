@@ -1,0 +1,13 @@
+{
+ "D2_traffic_signs_55cls": {
+  "weights": "yolov8s.pt",
+  "images": 100,
+  "batch": 1,
+  "imgsz": 640,
+  "ms_pre": 0.82,
+  "ms_inference": 13.818,
+  "ms_post": 1.198,
+  "ms_total": 15.836,
+  "gpu": "Tesla T4"
+ }
+}

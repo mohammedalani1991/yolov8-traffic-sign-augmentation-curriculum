@@ -1,0 +1,13 @@
+{
+ "D1_cardetection_15cls": {
+  "weights": "yolov8n.pt",
+  "images": 100,
+  "batch": 1,
+  "imgsz": 640,
+  "ms_pre": 1.601,
+  "ms_inference": 6.033,
+  "ms_post": 1.052,
+  "ms_total": 8.687,
+  "gpu": "Tesla T4"
+ }
+}

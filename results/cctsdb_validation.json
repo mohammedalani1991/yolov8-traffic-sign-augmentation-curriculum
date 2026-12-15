@@ -1,0 +1,19 @@
+{
+ "test_images_annotated": "1500 of 1500 (expected 1500)",
+ "train_images_annotated": "16356 of 16356 (expected 16356)",
+ "test_conditions": {
+  "sunny": "400 (expected 400)",
+  "cloudy": "300 (expected 300)",
+  "night": "500 (expected 500)",
+  "rain": "160 (expected 160)",
+  "foggy": "40 (expected 40)",
+  "snow": "100 (expected 100)"
+ },
+ "train_instances": {
+  "prohibitory": "13876 (paper 13876)",
+  "warning": "4598 (paper 4598)",
+  "mandatory": "8364 (paper 8363)"
+ },
+ "txt_box_count_agreement": "17856/17856 (100.0%)",
+ "passed": true
+}

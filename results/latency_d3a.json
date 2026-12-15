@@ -1,0 +1,13 @@
+{
+ "D3_cctsdb2021": {
+  "weights": "yolov8s.pt",
+  "images": 100,
+  "batch": 1,
+  "imgsz": 640,
+  "ms_pre": 1.172,
+  "ms_inference": 8.018,
+  "ms_post": 1.079,
+  "ms_total": 10.269,
+  "gpu": "Tesla T4"
+ }
+}
