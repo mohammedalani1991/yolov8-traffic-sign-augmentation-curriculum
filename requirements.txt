@@ -1,0 +1,11 @@
+# Versions recorded in results/environment_d2x.json (Kaggle, Python 3.13.16, 2x Tesla T4)
+torch==2.11.0        # run used the cu130 build
+torchvision==0.26.0  # run used the cu130 build
+ultralytics==8.4.183
+numpy==2.1.3
+pandas==2.3.3
+opencv-python-headless==4.14.0.94
+pillow==13.0.0
+PyYAML==6.0.3
+gdown==5.2.2
+faster-coco-eval==1.8.1  # optional
